@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   BASE
+   ============================================================ */
+:root {
+  --bg: #faf8f4;
+  --ink: #0b0b09;
+  --terra: #c84323;
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1100px 700px at 95% -8%, rgba(200, 67, 35, 0.08), transparent 60%),
+    radial-gradient(900px 520px at -8% 110%, rgba(28, 46, 74, 0.05), transparent 60%);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-feature-settings: "ss01", "cv01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   ARABIC / RTL
+   ============================================================ */
+[dir="rtl"] body,
+[dir="rtl"] {
+  font-family: "Tajawal", "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+[dir="rtl"] .font-display {
+  font-family: "Tajawal", "Instrument Serif", serif;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* numerals stay LTR for clarity in pricing */
+[dir="rtl"] .ltr-nums {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ============================================================
+   PAPER GRAIN (very subtle)
+   ============================================================ */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='5'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.05  0 0 0 0 0.04  0 0 0 0.45 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.12'/></svg>");
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+  z-index: 1;
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.font-display {
+  font-family: "Instrument Serif", "Fraunces", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.container-x {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  background: #0b0b09;
+  color: #faf8f4;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 999px;
+  transition: all 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary:hover {
+  background: #c84323;
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  background: transparent;
+  color: #0b0b09;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 11, 9, 0.18);
+  transition: all 0.2s ease;
+}
+.btn-outline:hover {
+  background: #0b0b09;
+  color: #faf8f4;
+  border-color: #0b0b09;
+}
+
+/* Pill (eyebrow text) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c84323;
+}
+.eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: #c84323;
+}
+
+[dir="rtl"] .eyebrow {
+  font-family: "Tajawal", sans-serif;
+  letter-spacing: 0.05em;
+}
+
+/* Section base */
+.section {
+  position: relative;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  z-index: 2;
+}
+@media (min-width: 768px) {
+  .section {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+}
+
+/* Card */
+.card {
+  background: #ffffff;
+  border: 1px solid rgba(11, 11, 9, 0.08);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  transition: all 0.25s ease;
+}
+.card:hover {
+  border-color: rgba(11, 11, 9, 0.16);
+}
+
+/* Input */
+.field {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(11, 11, 9, 0.12);
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  font-size: 0.95rem;
+  color: #0b0b09;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-family: inherit;
+}
+.field::placeholder {
+  color: rgba(11, 11, 9, 0.35);
+}
+.field:focus {
+  border-color: #c84323;
+  box-shadow: 0 0 0 4px rgba(200, 67, 35, 0.12);
+}
+
+/* Subtle hover reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Selection */
+::selection {
+  background: rgba(200, 67, 35, 0.22);
+  color: #0b0b09;
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid #c84323;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Decorative ink underline */
+.ink-underline {
+  background-image: linear-gradient(transparent 68%, rgba(200, 67, 35, 0.25) 68%, rgba(200, 67, 35, 0.25) 88%, transparent 88%);
+  padding: 0 0.1em;
+}
+
+/* Number stamps in Arabic stay Latin */
+.num {
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
